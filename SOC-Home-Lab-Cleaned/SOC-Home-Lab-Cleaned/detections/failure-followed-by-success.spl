@@ -1,0 +1,5 @@
+index=linux_auth ("Failed password" OR "Accepted password")
+| rex "(?<auth_result>Failed|Accepted) password for (?:invalid user )?(?<target_user>\S+) from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count(eval(auth_result="Failed")) AS failures count(eval(auth_result="Accepted")) AS successes earliest(_time) AS first_seen latest(_time) AS last_seen BY src_ip target_user
+| where failures >= 10 AND successes >= 1
+| convert ctime(first_seen) ctime(last_seen)

@@ -1,0 +1,15 @@
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf [monitor:///var/log/audit/audit.log]
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf disabled = false
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf host = soc-ubuntu
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf index = linux_audit
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf sourcetype = linux:audit
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf [monitor:///var/log/auth.log]
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf disabled = false
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf host = soc-ubuntu
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf index = linux_auth
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf sourcetype = linux_secure
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf [monitor:///var/log/syslog]
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf disabled = false
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf host = soc-ubuntu
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf index = linux_system
+/opt/splunk/etc/apps/soc_linux_monitoring/local/inputs.conf sourcetype = syslog

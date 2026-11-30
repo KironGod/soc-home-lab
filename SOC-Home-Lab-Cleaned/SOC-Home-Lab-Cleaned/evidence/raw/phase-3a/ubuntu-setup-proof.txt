@@ -1,0 +1,614 @@
+
+==============================================================================
+ SOC ANALYST HOME LAB — UBUNTU SETUP PROOF
+==============================================================================
+Collection time: 2026-07-23T00:14:52-04:00
+Evidence file: /home/trenton-jones/soc-home-lab/evidence/ubuntu-setup-proof-2026-07-23_00-14-52.txt
+Current user: trenton-jones
+
+==============================================================================
+ 1. SYSTEM IDENTITY
+==============================================================================
+
+[CHECK] Hostname
+[COMMAND] hostname
+
+trenton-jones-VMware-Virtual-Platform
+
+[PASS] Command completed successfully.
+
+[CHECK] Hostname and operating-system information
+[COMMAND] hostnamectl
+
+ Static hostname: trenton-jones-VMware-Virtual-Platform
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 765656f45ea44a76b653de5adb6891b5
+         Boot ID: 2fbd6ca9797a45d794a6378653f16f0f
+    AF_VSOCK CID: 2248812556
+  Virtualization: vmware
+Operating System: Ubuntu 25.10
+          Kernel: Linux 6.17.0-41-generic
+    Architecture: x86-64
+ Hardware Vendor: VMware, Inc.
+  Hardware Model: VMware Virtual Platform
+Firmware Version: 6.00
+   Firmware Date: Tue 2026-02-17
+    Firmware Age: 5month 3d
+
+[PASS] Command completed successfully.
+
+[CHECK] Linux distribution information
+[COMMAND] cat /etc/os-release
+
+PRETTY_NAME="Ubuntu 25.10"
+NAME="Ubuntu"
+VERSION_ID="25.10"
+VERSION="25.10 (Questing Quokka)"
+VERSION_CODENAME=questing
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=questing
+LOGO=ubuntu-logo
+
+[PASS] Command completed successfully.
+
+[CHECK] Kernel version
+[COMMAND] uname -a
+
+Linux trenton-jones-VMware-Virtual-Platform 6.17.0-41-generic #41-Ubuntu SMP PREEMPT_DYNAMIC Sat Jun 20 18:01:40 UTC 2026 x86_64 GNU/Linux
+
+[PASS] Command completed successfully.
+
+[CHECK] System architecture
+[COMMAND] uname -m
+
+x86_64
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 2. SYSTEM RESOURCES
+==============================================================================
+
+[CHECK] CPU core count
+[COMMAND] nproc
+
+2
+
+[PASS] Command completed successfully.
+
+[CHECK] Memory availability
+[COMMAND] free -h
+
+               total        used        free      shared  buff/cache   available
+Mem:           5.2Gi       2.3Gi       163Mi        68Mi       2.9Gi       2.9Gi
+Swap:          3.5Gi       1.8Gi       1.7Gi
+
+[PASS] Command completed successfully.
+
+[CHECK] Root filesystem capacity
+[COMMAND] df -h /
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        20G   16G  3.0G  85% /
+
+[PASS] Command completed successfully.
+
+[CHECK] All mounted filesystems
+[COMMAND] df -h
+
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  2.5M  1.1G   1% /run
+/dev/sda2        20G   16G  3.0G  85% /
+tmpfs           2.7G  1.1M  2.7G   1% /dev/shm
+tmpfs           5.0M  8.0K  5.0M   1% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.7G  1.3G  1.4G  48% /tmp
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           537M  108K  537M   1% /run/user/1000
+/dev/sr1        5.4G  5.4G     0 100% /media/trenton-jones/Ubuntu 25.10 amd64
+/dev/sr0        102M  102M     0 100% /media/trenton-jones/CDROM
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 3. NETWORK CONFIGURATION
+==============================================================================
+
+[CHECK] Brief interface and IP-address listing
+[COMMAND] ip -br addr
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.40.128/24 fe80::20c:29ff:fe0a:280c/64 
+
+[PASS] Command completed successfully.
+
+[CHECK] Routing table
+[COMMAND] ip route
+
+default via 192.168.40.2 dev ens33 proto dhcp src 192.168.40.128 metric 100 
+192.168.40.0/24 dev ens33 proto kernel scope link src 192.168.40.128 metric 100 
+
+[PASS] Command completed successfully.
+
+[CHECK] DNS resolver configuration
+[COMMAND] cat /etc/resolv.conf
+
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search localdomain
+
+[PASS] Command completed successfully.
+
+[CHECK] Default-gateway connectivity (192.168.40.2)
+[COMMAND] ping -c 4 192.168.40.2
+
+PING 192.168.40.2 (192.168.40.2) 56(84) bytes of data.
+64 bytes from 192.168.40.2: icmp_seq=1 ttl=128 time=0.329 ms
+64 bytes from 192.168.40.2: icmp_seq=2 ttl=128 time=0.156 ms
+64 bytes from 192.168.40.2: icmp_seq=3 ttl=128 time=0.158 ms
+64 bytes from 192.168.40.2: icmp_seq=4 ttl=128 time=0.183 ms
+
+--- 192.168.40.2 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3093ms
+rtt min/avg/max/mdev = 0.156/0.206/0.329/0.071 ms
+
+[PASS] Command completed successfully.
+
+[CHECK] Internet routing test using 1.1.1.1
+[COMMAND] ping -c 4 1.1.1.1
+
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=128 time=25.7 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=128 time=25.7 ms
+64 bytes from 1.1.1.1: icmp_seq=3 ttl=128 time=26.2 ms
+64 bytes from 1.1.1.1: icmp_seq=4 ttl=128 time=25.8 ms
+
+--- 1.1.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 25.653/25.858/26.233/0.222 ms
+
+[PASS] Command completed successfully.
+
+[CHECK] Internet and DNS test using google.com
+[COMMAND] ping -c 4 google.com
+
+PING google.com (172.217.215.138) 56(84) bytes of data.
+64 bytes from yo-in-f138.1e100.net (172.217.215.138): icmp_seq=1 ttl=128 time=13.7 ms
+64 bytes from yo-in-f138.1e100.net (172.217.215.138): icmp_seq=2 ttl=128 time=16.3 ms
+64 bytes from yo-in-f138.1e100.net (172.217.215.138): icmp_seq=3 ttl=128 time=16.5 ms
+64 bytes from yo-in-f138.1e100.net (172.217.215.138): icmp_seq=4 ttl=128 time=15.2 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 13.740/15.425/16.483/1.097 ms
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 4. TIME SYNCHRONIZATION
+==============================================================================
+
+[CHECK] System time and NTP state
+[COMMAND] timedatectl
+
+               Local time: Thu 2026-07-23 00:15:02 EDT
+           Universal time: Thu 2026-07-23 04:15:02 UTC
+                 RTC time: Thu 2026-07-23 04:15:02
+                Time zone: America/New_York (EDT, -0400)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+[PASS] Command completed successfully.
+
+[CHECK] Current system date
+[COMMAND] date
+
+Thu Jul 23 00:15:02 EDT 2026
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 5. SSH SERVICE
+==============================================================================
+
+[CHECK] SSH service state
+[COMMAND] systemctl status ssh --no-pager
+
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-07-22 00:46:58 EDT; 23h ago
+ Invocation: d3caeebf2e9b423aba088b9ea0244276
+TriggeredBy: ● ssh.socket
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+   Main PID: 1768 (sshd)
+      Tasks: 1 (limit: 6382)
+     Memory: 1.6M (peak: 2.1M)
+        CPU: 23ms
+     CGroup: /system.slice/ssh.service
+             └─1768 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Jul 22 00:46:58 trenton-jones-VMware-Virtual-Platform systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Jul 22 00:46:58 trenton-jones-VMware-Virtual-Platform sshd[1768]: Server listening on 0.0.0.0 port 22.
+Jul 22 00:46:58 trenton-jones-VMware-Virtual-Platform sshd[1768]: Server listening on :: port 22.
+Jul 22 00:46:58 trenton-jones-VMware-Virtual-Platform systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+
+[PASS] Command completed successfully.
+
+[CHECK] SSH enablement state
+[COMMAND] systemctl is-enabled ssh
+
+enabled
+
+[PASS] Command completed successfully.
+
+[CHECK] SSH active state
+[COMMAND] systemctl is-active ssh
+
+active
+
+[PASS] Command completed successfully.
+
+[CHECK] TCP port 22 listening state
+[COMMAND] bash -c sudo ss -tulpn | grep ':22' || true
+
+tcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1768,fd=3),("systemd",pid=1,fd=313))
+tcp   LISTEN 0      4096            [::]:22            [::]:*    users:(("sshd",pid=1768,fd=4),("systemd",pid=1,fd=314))
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 6. LISTENING PORTS AND RUNNING SERVICES
+==============================================================================
+
+[CHECK] All listening network sockets
+[COMMAND] sudo ss -tulpn
+
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                 
+udp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=561,fd=16))              
+udp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=561,fd=14))              
+udp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=1398,fd=4))                      
+udp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=1255,fd=12))                
+udp   UNCONN 0      0            0.0.0.0:54914      0.0.0.0:*    users:(("avahi-daemon",pid=1255,fd=14))                
+udp   UNCONN 0      0               [::]:49043         [::]:*    users:(("avahi-daemon",pid=1255,fd=15))                
+udp   UNCONN 0      0              [::1]:323           [::]:*    users:(("chronyd",pid=1398,fd=5))                      
+udp   UNCONN 0      0               [::]:5353          [::]:*    users:(("avahi-daemon",pid=1255,fd=13))                
+tcp   LISTEN 0      200          0.0.0.0:5432       0.0.0.0:*    users:(("postgres",pid=54111,fd=7))                    
+tcp   LISTEN 0      4096       127.0.0.1:35287      0.0.0.0:*    users:(("agent-manager",pid=54112,fd=4))               
+tcp   LISTEN 0      4096       127.0.0.1:43757      0.0.0.0:*    users:(("splunk-topology",pid=54151,fd=3))             
+tcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=561,fd=15))              
+tcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1768,fd=3),("systemd",pid=1,fd=313))
+tcp   LISTEN 0      4096       127.0.0.1:40217      0.0.0.0:*    users:(("splunk-spotligh",pid=54177,fd=4))             
+tcp   LISTEN 0      4096       127.0.0.1:44377      0.0.0.0:*    users:(("splunk-supervis",pid=53712,fd=9))             
+tcp   LISTEN 0      4096       127.0.0.1:40855      0.0.0.0:*    users:(("identity",pid=54068,fd=7))                    
+tcp   LISTEN 0      5          127.0.0.1:8065       0.0.0.0:*    users:(("python3.13",pid=53810,fd=6))                  
+tcp   LISTEN 0      4096       127.0.0.1:40869      0.0.0.0:*    users:(("identity",pid=54068,fd=4))                    
+tcp   LISTEN 0      4096       127.0.0.1:40957      0.0.0.0:*    users:(("splunk-cmp-orch",pid=54158,fd=4))             
+tcp   LISTEN 0      4096       127.0.0.1:8194       0.0.0.0:*    users:(("ipc_broker",pid=54053,fd=8))                  
+tcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=561,fd=17))              
+tcp   LISTEN 0      128          0.0.0.0:8000       0.0.0.0:*    users:(("splunkd",pid=53528,fd=118))                   
+tcp   LISTEN 0      4096       127.0.0.1:45821      0.0.0.0:*    users:(("splunk-cmp-orch",pid=54158,fd=16))            
+tcp   LISTEN 0      4096         0.0.0.0:8191       0.0.0.0:*    users:(("mongod-8.0",pid=53705,fd=8))                  
+tcp   LISTEN 0      128          0.0.0.0:8089       0.0.0.0:*    users:(("splunkd",pid=53528,fd=4))                     
+tcp   LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*    users:(("cupsd",pid=54436,fd=7))                       
+tcp   LISTEN 0      4096       127.0.0.1:45847      0.0.0.0:*    users:(("splunk-postgres",pid=54091,fd=4))             
+tcp   LISTEN 0      4096       127.0.0.1:46267      0.0.0.0:*    users:(("splunk-cmp-orch",pid=54158,fd=15))            
+tcp   LISTEN 0      128          0.0.0.0:6432       0.0.0.0:*    users:(("pgbouncer",pid=54252,fd=8))                   
+tcp   LISTEN 0      4096       127.0.0.1:42013      0.0.0.0:*    users:(("splunk-spl2-pre",pid=54096,fd=4))             
+tcp   LISTEN 0      4096       127.0.0.1:34243      0.0.0.0:*    users:(("splunk-topology",pid=54151,fd=8))             
+tcp   LISTEN 0      4096       127.0.0.1:46543      0.0.0.0:*    users:(("splunk-spotligh",pid=54177,fd=12))            
+tcp   LISTEN 0      4096       127.0.0.1:34063      0.0.0.0:*    users:(("agent-manager",pid=54112,fd=9))               
+tcp   LISTEN 0      4096       127.0.0.1:5435       0.0.0.0:*    users:(("splunk-postgres",pid=54091,fd=32))            
+tcp   LISTEN 0      4096       127.0.0.1:38861      0.0.0.0:*    users:(("splunk-supervis",pid=53712,fd=4))             
+tcp   LISTEN 0      4096       127.0.0.1:42789      0.0.0.0:*    users:(("ipc_broker",pid=54053,fd=4))                  
+tcp   LISTEN 0      4096               *:5434             *:*    users:(("traefik",pid=54259,fd=9))                     
+tcp   LISTEN 0      4096               *:5433             *:*    users:(("traefik",pid=54259,fd=8))                     
+tcp   LISTEN 0      4096            [::]:22            [::]:*    users:(("sshd",pid=1768,fd=4),("systemd",pid=1,fd=314))
+tcp   LISTEN 0      4096               *:36159            *:*    users:(("traefik",pid=54259,fd=10))                    
+tcp   LISTEN 0      4096           [::1]:631           [::]:*    users:(("cupsd",pid=54436,fd=6))                       
+
+[PASS] Command completed successfully.
+
+[CHECK] Running systemd services
+[COMMAND] systemctl --type=service --state=running --no-pager
+
+  UNIT                          LOAD   ACTIVE SUB     DESCRIPTION
+  accounts-daemon.service       loaded active running Accounts Service
+  avahi-daemon.service          loaded active running Avahi mDNS/DNS-SD Stack
+  chrony.service                loaded active running chrony, an NTP client/server
+  colord.service                loaded active running Manage, Install and Generate Color Profiles
+  cron.service                  loaded active running Regular background program processing daemon
+  cups-browsed.service          loaded active running Make remote CUPS printers available locally
+  cups.service                  loaded active running CUPS Scheduler
+  dbus.service                  loaded active running D-Bus System Message Bus
+  fwupd.service                 loaded active running Firmware update daemon
+  gdm.service                   loaded active running GNOME Display Manager
+  ModemManager.service          loaded active running Modem Manager
+  networkd-dispatcher.service   loaded active running Dispatcher daemon for systemd-networkd
+  NetworkManager.service        loaded active running Network Manager
+  open-vm-tools.service         loaded active running Service for virtual machines hosted on VMware
+  polkit.service                loaded active running Authorization Manager
+  power-profiles-daemon.service loaded active running Power Profiles daemon
+  rsyslog.service               loaded active running System Logging Service
+  rtkit-daemon.service          loaded active running RealtimeKit Scheduling Policy Service
+  snapd.service                 loaded active running Snap Daemon
+  Splunkd.service               loaded active running Systemd service file for Splunk, generated by 'splunk enable boot-start'
+  ssh.service                   loaded active running OpenBSD Secure Shell server
+  switcheroo-control.service    loaded active running Switcheroo Control Proxy service
+  systemd-journald.service      loaded active running Journal Service
+  systemd-logind.service        loaded active running User Login Management
+  systemd-oomd.service          loaded active running Userspace Out-Of-Memory (OOM) Killer
+  systemd-resolved.service      loaded active running Network Name Resolution
+  systemd-udevd.service         loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service               loaded active running Disk Manager
+  unattended-upgrades.service   loaded active running Unattended Upgrades Shutdown
+  upower.service                loaded active running Daemon for power management
+  user@1000.service             loaded active running User Manager for UID 1000
+  vgauth.service                loaded active running Authentication service for virtual machines hosted on VMware
+  wpa_supplicant.service        loaded active running WPA supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+33 loaded units listed.
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 7. FIREWALL STATUS
+==============================================================================
+
+[CHECK] UFW firewall status
+[COMMAND] sudo ufw status verbose
+
+Status: inactive
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 8. SPLUNK INSTALLATION
+==============================================================================
+
+[CHECK] Splunk package status
+[COMMAND] dpkg --status splunk
+
+Package: splunk
+Status: install ok installed
+Maintainer: Splunk Inc. <info@splunk.com>
+Architecture: amd64
+Version: 10.4.1
+Description: Splunk The platform for machine data.
+
+[PASS] Command completed successfully.
+
+[CHECK] Splunk service account
+[COMMAND] id splunk
+
+uid=997(splunk) gid=981(splunk) groups=981(splunk)
+
+[PASS] Command completed successfully.
+
+[CHECK] Splunk installation-directory ownership
+[COMMAND] sudo ls -ld /opt/splunk
+
+drwxr-xr-x 12 splunk splunk 4096 Jul 22 00:59 /opt/splunk
+
+[PASS] Command completed successfully.
+
+[CHECK] Splunk version
+[COMMAND] sudo /opt/splunk/bin/splunk version
+
+Splunk 10.4.1 (build 5a009d941268)
+
+[PASS] Command completed successfully.
+
+[CHECK] Splunk process status
+[COMMAND] sudo /opt/splunk/bin/splunk status
+
+splunkd is running (PID: 53528).
+splunk helpers are running (PIDs: 53608 53705 53712 53810 53813 57380 57382).
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 9. SPLUNK SYSTEMD SERVICE
+==============================================================================
+
+[CHECK] Splunk boot enablement
+[COMMAND] systemctl is-enabled Splunkd
+
+enabled
+
+[PASS] Command completed successfully.
+
+[CHECK] Splunk active state
+[COMMAND] systemctl is-active Splunkd
+
+active
+
+[PASS] Command completed successfully.
+
+[CHECK] Splunk service identity
+[COMMAND] systemctl show Splunkd -p User -p Group
+
+User=splunk
+Group=splunk
+
+[PASS] Command completed successfully.
+
+[CHECK] Splunk systemd status
+[COMMAND] systemctl status Splunkd --no-pager
+
+● Splunkd.service - Systemd service file for Splunk, generated by 'splunk enable boot-start'
+     Loaded: loaded (/etc/systemd/system/Splunkd.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-07-22 01:08:03 EDT; 23h ago
+ Invocation: 582751f961cd44b5be6a8fe6ae527ad9
+    Process: 53529 ExecStartPost=/bin/bash -c chown -R splunk:splunk /sys/fs/cgroup/system.slice/Splunkd.service (code=exited, status=0/SUCCESS)
+   Main PID: 53528 (splunkd)
+      Tasks: 347 (limit: 6382)
+     Memory: 1.7G (max: 5.2G, available: 2.8G, peak: 2.3G, swap: 299.4M, swap peak: 346.5M)
+        CPU: 2min 11.591s
+     CGroup: /system.slice/Splunkd.service
+             ├─53528 splunkd --under-systemd --systemd-delegate=yes -p 8089 _internal_launch_under_systemd
+             ├─53608 "[splunkd pid=53528] splunkd --under-systemd --systemd-delegate=yes -p 8089 _internal_launch_under_systemd [process-runner]"
+             ├─53705 mongod-8.0 --dbpath=/opt/splunk/var/lib/splunk/kvstore/mongo --storageEngine=wiredTiger --wiredTigerCacheSizeGB=0.750000 --port=8191 --timeStampFormat=iso8601-utc --oplogSize=200 --keyFile=/opt/splunk/var/lib/splunk/kvstore/mongo/splunk.key --setParameter=enableLocalhostAuthBypass=0 --setParameter=oplogFetcherSteadyStateMaxFetcherRestarts=0 --setParameter=minSnapshotHistoryWindowInSeconds=5 --setParameter=ocspEnabled=true --replSet=42395570-F9ED-4F6E-B952-DC5B62323A54 --bind_ip=0.0.0.0 --sslCAFile=/opt/splunk/etc/auth/cacert.pem --sslMode=requireSSL --sslAllowInvalidHostnames --sslPEMKeyFile=/opt/splunk/etc/auth/server.pem --sslPEMKeyPassword=xxxxxxxx --tlsDisabledProtocols=noTLS1_0,noTLS1_1 --sslCipherConfig=ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:ECDH-ECDSA-AES256-GCM-SHA384:ECDH-ECDSA-AES128-GCM-SHA256:ECDH-ECDSA-AES128-SHA256:AES256-GCM-SHA384:AES128-GCM-SHA256:AES128-SHA256 --nounixsocket --noscripting --networkMessageCompressors=snappy,zstd
+             ├─53712 splunk-supervisor daemon
+             ├─53810 /opt/splunk/bin/python3.13 -O /opt/splunk/lib/python3.13/site-packages/splunk/appserver/mrsparkle/root.py --proxied=127.0.0.1,8065,8000
+             ├─53813 /opt/splunk/bin/splunkd instrument-resource-usage -p 8089 --with-kvstore
+             ├─54053 /opt/splunk/var/run/supervisor/pkg-run/pkg-ipc_broker3265212505/ipc_broker
+             ├─54068 /opt/splunk/var/run/supervisor/pkg-run/pkg-identity433186008/identity
+             ├─54091 /opt/splunk/var/run/supervisor/pkg-run/pkg-postgres1916634718/splunk-postgres
+             ├─54096 /opt/splunk/var/run/supervisor/pkg-run/pkg-spl2-preview3557199589/splunk-spl2-preview
+             ├─54111 /opt/splunk/bin/postgres -D /opt/splunk/var/packages/data/postgres/db -p 5432 -h 0.0.0.0 --logging_collector=on --log_directory=/opt/splunk/var/log/splunk --log_filename=postgres-%H.log --log_truncate_on_rotation=on --log_rotation_age=60 -c log_min_messages=INFO -c log_statement=none -c ssl=on -c ssl_cert_file=/opt/splunk/etc/auth/server.pem -c ssl_key_file=/opt/splunk/etc/auth/server.pem -c ssl_passphrase_command_supports_reload=on -c ssl_min_protocol_version=TLSv1.2 -c ssl_max_protocol_version=TLSv1.3 -c ssl_ciphers=ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:ECDH-ECDSA-AES256-GCM-SHA384:ECDH-ECDSA-AES128-GCM-SHA256:ECDH-ECDSA-AES128-SHA256:AES256-GCM-SHA384:AES128-GCM-SHA256:AES128-SHA256 -c ssl_prefer_server_ciphers=on -c ssl_tls13_ciphers=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256 -c "ssl_passphrase_command=/opt/splunk/bin/splunk show-decrypted --value '\$7\$6VvgAncTK3++AG1cHp0YO5rM6a2bAyMjvSyv48T3jHbNBVHRWWO5Qg=='"
+             ├─54112 /opt/splunk/var/run/supervisor/pkg-run/pkg-agent-manager1589528471/agent-manager
+             ├─54129 "postgres: logger "
+             ├─54130 "postgres: checkpointer "
+             ├─54131 "postgres: background writer "
+             ├─54133 "postgres: walwriter "
+             ├─54134 "postgres: autovacuum launcher "
+             ├─54135 "postgres: logical replication launcher "
+             ├─54151 /opt/splunk/var/run/supervisor/pkg-run/pkg-topology2944934542/splunk-topology
+             ├─54158 /opt/splunk/var/run/supervisor/pkg-run/pkg-cmp-orchestrator917061171/splunk-cmp-orchestrator
+             ├─54166 /opt/splunk/var/run/supervisor/pkg-run/pkg-cmp-orchestrator917061171/splunk-spl-lang-server-sockets --address /opt/splunk/var/run/splunk/orchestrator/lsp-54158.sock --log-file /opt/splunk/var/log/splunk/language-server.log -Xmx3g
+             ├─54177 /opt/splunk/var/run/supervisor/pkg-run/pkg-spotlight-collector1296658772/splunk-spotlight
+             ├─54252 /opt/splunk/bin/pgbouncer /opt/splunk/var/packages/data/postgres/pgbouncer/pgbouncer.ini
+             ├─54259 /opt/splunk/bin/traefik --configFile=/opt/splunk/var/packages/data/postgres/traefik.yml
+             ├─54296 "postgres: postgres_admin postgres 127.0.0.1(45780) idle"
+             ├─56447 "postgres: postgres_admin postgres 127.0.0.1(42540) idle"
+             ├─57380 /bin/sh -c "/opt/splunk/bin/python3.9 /opt/splunk/etc/apps/splunk_instrumentation/bin/instrumentation.py --batch-num\\=7"
+             ├─57381 /opt/splunk/bin/python3.9 /opt/splunk/etc/apps/splunk_instrumentation/bin/instrumentation.py --batch-num=7
+             ├─57382 /bin/sh -c "/opt/splunk/bin/python3.9 /opt/splunk/etc/apps/splunk_instrumentation/bin/instrumentation.py --batch-num\\=1"
+             └─57383 /opt/splunk/bin/python3.9 /opt/splunk/etc/apps/splunk_instrumentation/bin/instrumentation.py --batch-num=1
+
+Jul 22 01:08:03 trenton-jones-VMware-Virtual-Platform splunk[53585]:         Checking indexes...
+Jul 22 01:08:03 trenton-jones-VMware-Virtual-Platform splunk[53585]:                 Validated: _audit _configtracker _dm_summary _dsappevent _dsclient _dsphonehome _internal _introspection _metrics _metrics_rollup _telemetry _thefishbucket history main summary
+Jul 22 01:08:03 trenton-jones-VMware-Virtual-Platform splunk[53585]:         Done
+Jul 22 01:08:04 trenton-jones-VMware-Virtual-Platform splunk[53528]:         Checking filesystem compatibility...  Done
+Jul 22 01:08:04 trenton-jones-VMware-Virtual-Platform splunk[53528]:         Checking conf files for problems...
+Jul 22 01:08:04 trenton-jones-VMware-Virtual-Platform splunk[53528]:         Done
+Jul 22 01:08:04 trenton-jones-VMware-Virtual-Platform splunk[53528]:         Checking default conf files for edits...
+Jul 22 01:08:04 trenton-jones-VMware-Virtual-Platform splunk[53528]:         Validating installed files against hashes from '/opt/splunk/splunk-10.4.1-5a009d941268-linux-amd64-manifest'
+Jul 22 01:08:04 trenton-jones-VMware-Virtual-Platform splunk[53528]: 2026-07-22 01:08:04.619 -0400 splunkd started (build 5a009d941268) pid=53528
+Jul 22 01:08:09 trenton-jones-VMware-Virtual-Platform mongod-8.0[53705]: looking for plugins in '/home/build/.cache/bazel/_bazel_build/473e173c53a2f7270c35ce0fd77d7706/sandbox/linux-sandbox/5966/execroot/_main/bazel-out/k8-fastbuild/bin/thirdparty/cyrus-sasl-mongo-openssl3/cyrus-sasl-mongo-openssl3_rfcc.build_tmpdir/cyrus-sasl-mongo-openssl3_rfcc/lib/sasl2', failed to open directory, error: No such file or directory
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 10. SPLUNK NETWORK SERVICES
+==============================================================================
+
+[CHECK] Splunk Web and management ports
+[COMMAND] bash -c sudo ss -tulpn | grep -E ':8000|:8089' || true
+
+tcp   LISTEN 0      128          0.0.0.0:8000       0.0.0.0:*    users:(("splunkd",pid=53528,fd=118))                   
+tcp   LISTEN 0      128          0.0.0.0:8089       0.0.0.0:*    users:(("splunkd",pid=53528,fd=4))                     
+
+[PASS] Command completed successfully.
+
+[CHECK] Local Splunk Web HTTP response
+[COMMAND] curl --max-time 10 -I http://127.0.0.1:8000
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0   331    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 303 See Other
+Date: Thu, 23 Jul 2026 04:15:49 GMT
+Content-Type: text/html; charset=UTF-8
+X-Content-Type-Options: nosniff
+Content-Length: 331
+Location: http://127.0.0.1:8000/en-US/
+Vary: Accept-Language
+Connection: Keep-Alive
+X-Frame-Options: SAMEORIGIN
+Server: Splunkd
+
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 11. PROJECT DIRECTORY
+==============================================================================
+
+[CHECK] SOC home-lab directory structure
+[COMMAND] bash -c find '/home/trenton-jones/soc-home-lab' -maxdepth 2 -type d | sort
+
+/home/trenton-jones/soc-home-lab
+/home/trenton-jones/soc-home-lab/evidence
+/home/trenton-jones/soc-home-lab/screenshots
+/home/trenton-jones/soc-home-lab/scripts
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ 12. RECENT AUTHENTICATION ACTIVITY
+==============================================================================
+
+[CHECK] Last 25 authentication-log entries
+[COMMAND] tail -n 25 /var/log/auth.log
+
+2026-07-23T00:05:01.080522-04:00 trenton-jones-VMware-Virtual-Platform CRON[56267]: pam_unix(cron:session): session closed for user root
+2026-07-23T00:13:18.579246-04:00 trenton-jones-VMware-Virtual-Platform gdm-password]: gkr-pam: unlocked login keyring
+2026-07-23T00:15:01.091960-04:00 trenton-jones-VMware-Virtual-Platform CRON[57384]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-07-23T00:15:01.096448-04:00 trenton-jones-VMware-Virtual-Platform CRON[57384]: pam_unix(cron:session): session closed for user root
+2026-07-23T00:15:47.917721-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session opened for user root(uid=0) by trenton-jones(uid=1000)
+2026-07-23T00:15:47.921013-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/usr/bin/ss -tulpn
+2026-07-23T00:15:47.987557-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session closed for user root
+2026-07-23T00:15:48.014155-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session opened for user root(uid=0) by trenton-jones(uid=1000)
+2026-07-23T00:15:48.014445-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/usr/bin/ss -tulpn
+2026-07-23T00:15:48.055505-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session closed for user root
+2026-07-23T00:15:48.084894-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session opened for user root(uid=0) by trenton-jones(uid=1000)
+2026-07-23T00:15:48.085852-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/usr/sbin/ufw status verbose
+2026-07-23T00:15:48.160364-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session closed for user root
+2026-07-23T00:15:48.219378-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session opened for user root(uid=0) by trenton-jones(uid=1000)
+2026-07-23T00:15:48.219615-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/usr/bin/ls -ld /opt/splunk
+2026-07-23T00:15:48.226153-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session closed for user root
+2026-07-23T00:15:48.235541-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session opened for user root(uid=0) by trenton-jones(uid=1000)
+2026-07-23T00:15:48.235768-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/opt/splunk/bin/splunk version
+2026-07-23T00:15:48.243363-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session closed for user root
+2026-07-23T00:15:48.253627-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session opened for user root(uid=0) by trenton-jones(uid=1000)
+2026-07-23T00:15:48.253828-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/opt/splunk/bin/splunk status
+2026-07-23T00:15:48.398335-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session closed for user root
+2026-07-23T00:15:49.157262-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session opened for user root(uid=0) by trenton-jones(uid=1000)
+2026-07-23T00:15:49.157511-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/usr/bin/ss -tulpn
+2026-07-23T00:15:49.190622-04:00 trenton-jones-VMware-Virtual-Platform sudo: pam_unix(sudo:session): session closed for user root
+
+[PASS] Command completed successfully.
+
+==============================================================================
+ COLLECTION COMPLETE
+==============================================================================
+Ubuntu proof collection completed at: 2026-07-23T00:15:49-04:00
+
+Saved evidence:
+/home/trenton-jones/soc-home-lab/evidence/ubuntu-setup-proof-2026-07-23_00-14-52.txt
+
+Review the file before uploading it to GitHub.
+Check for usernames, IP addresses, or other information you prefer to redact.

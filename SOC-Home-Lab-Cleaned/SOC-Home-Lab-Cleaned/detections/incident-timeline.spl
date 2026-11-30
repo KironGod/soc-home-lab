@@ -1,0 +1,15 @@
+(index=linux_network "SRC=192.168.40.129")
+OR (index=linux_auth ("Failed password" OR "Accepted password" OR "session opened"))
+OR (index=linux_audit ("sudo" OR "crontab" OR "persistence_commands" OR "user_cron_changes"))
+OR (index=linux_system "SOC_LAB_PERSISTENCE_TEST")
+| eval event_category=case(
+    index="linux_network","Reconnaissance / Network",
+    index="linux_auth" AND like(_raw,"%Failed password%"),"SSH Failure",
+    index="linux_auth" AND like(_raw,"%Accepted password%"),"SSH Success",
+    index="linux_auth" AND like(_raw,"%session opened%"),"Session",
+    index="linux_audit" AND like(_raw,"%sudo%"),"Privilege Activity",
+    index="linux_audit" AND (like(_raw,"%crontab%") OR like(_raw,"%persistence_commands%") OR like(_raw,"%user_cron_changes%")),"Persistence Activity",
+    index="linux_system" AND like(_raw,"%SOC_LAB_PERSISTENCE_TEST%"),"Persistence Execution",
+    true(),"Other")
+| table _time event_category host source _raw
+| sort 0 _time

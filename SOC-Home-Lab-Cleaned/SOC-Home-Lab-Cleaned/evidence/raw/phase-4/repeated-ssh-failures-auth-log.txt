@@ -1,0 +1,14 @@
+2026-08-04T23:37:18.855665-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129863]: Failed password for invalid user fakeuser1 from 192.168.40.129 port 38060 ssh2
+2026-08-04T23:37:25.431383-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129863]: Failed password for invalid user fakeuser1 from 192.168.40.129 port 38060 ssh2
+2026-08-04T23:37:32.672605-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129863]: Failed password for invalid user fakeuser1 from 192.168.40.129 port 38060 ssh2
+2026-08-04T23:37:55.485097-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129949]: Failed password for invalid user fakeuser2 from 192.168.40.129 port 46324 ssh2
+2026-08-04T23:37:59.407411-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129949]: Failed password for invalid user fakeuser2 from 192.168.40.129 port 46324 ssh2
+2026-08-04T23:38:04.754566-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129949]: Failed password for invalid user fakeuser2 from 192.168.40.129 port 46324 ssh2
+2026-08-04T23:38:10.947373-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129998]: Failed password for invalid user fakeadmin from 192.168.40.129 port 49242 ssh2
+2026-08-04T23:38:16.164468-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129998]: Failed password for invalid user fakeadmin from 192.168.40.129 port 49242 ssh2
+2026-08-04T23:38:22.232225-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[129998]: Failed password for invalid user fakeadmin from 192.168.40.129 port 49242 ssh2
+2026-08-04T23:38:27.898915-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[130032]: Failed password for backup from 192.168.40.129 port 33238 ssh2
+2026-08-04T23:38:33.270982-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[130032]: Failed password for backup from 192.168.40.129 port 33238 ssh2
+2026-08-04T23:38:40.886939-04:00 trenton-jones-VMware-Virtual-Platform sshd-session[130032]: Failed password for backup from 192.168.40.129 port 33238 ssh2
+2026-08-04T23:39:54.618347-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/home/trenton-jones ; USER=root ; COMMAND=/usr/bin/grep Failed password /var/log/auth.log
+2026-08-04T23:49:06.431354-04:00 trenton-jones-VMware-Virtual-Platform sudo: trenton-jones : TTY=/dev/pts/1 ; PWD=/home/trenton-jones ; USER=root ; COMMAND=/usr/bin/grep Failed password /var/log/auth.log

@@ -1,0 +1,8 @@
+index=linux_network "SRC="
+| rex "SRC=(?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| rex "DST=(?<dest_ip>\d+\.\d+\.\d+\.\d+)"
+| rex "DPT=(?<dest_port>\d+)"
+| bin _time span=1m
+| stats dc(dest_port) AS unique_ports values(dest_port) AS ports count AS connections BY _time src_ip dest_ip
+| where unique_ports >= 5
+| sort 0 _time
